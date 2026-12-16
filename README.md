@@ -69,6 +69,10 @@ the entrypoint until `tests/run.sh` passes.
 - The certificate served to clients is a real Let's Encrypt wildcard for
   `*.<APPS_DOMAIN>`. `tls_insecure_skip_verify` only applies to connections
   between Caddy and https upstreams.
+- The DNS-01 record is checked at `1.1.1.1` and `1.0.0.1`, not at the host's
+  resolvers. A local resolver can cache "no such record" from just before the
+  record exists, and issuance then times out. Caddy needs outbound port 53 to
+  both addresses.
 - The GHCR package is public (anonymous pulls work), so Portainer needs no
   registry credentials.
 - Caddy and the Cloudflare module versions are pinned in the

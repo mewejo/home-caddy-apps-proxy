@@ -25,6 +25,12 @@ CADDYFILE="/etc/caddy/Caddyfile"
 	printf '}\n'
 	printf '\n'
 	printf '*.%s {\n' "$APPS_DOMAIN"
+	printf '\t# Check the DNS-01 record at public resolvers. Local ones can cache\n'
+	printf '\t# "no such record" from just before it exists and stall issuance.\n'
+	printf '\ttls {\n'
+	printf '\t\tresolvers 1.1.1.1 1.0.0.1\n'
+	printf '\t}\n'
+	printf '\n'
 
 	printf '%s\n' "$APPS" | tr ',' '\n' | while IFS= read -r entry; do
 		entry=$(printf '%s' "$entry" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')
