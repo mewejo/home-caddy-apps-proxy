@@ -125,10 +125,10 @@ assert_jq "ACME uses the Cloudflare DNS provider" \
 # The host's own resolvers can cache "no such record" for the challenge name
 # and stall issuance until that entry expires.
 assert_jq "DNS challenge propagation is checked against public resolvers" \
-  '[.. | objects | select(.module? == "acme")] | length > 0 and all(.challenges.dns.resolvers == ["1.1.1.1", "1.0.0.1"])'
+  '[.apps.tls.automation.policies[] | select(.subjects? == ["*.apps.example.test"]) | .issuers[]] | length > 0 and all(.challenges.dns.resolvers == ["1.1.1.1", "1.0.0.1"])'
 
 assert_jq "DNS challenge keeps the Cloudflare provider alongside the resolvers" \
-  '[.. | objects | select(.module? == "acme")] | length > 0 and all(.challenges.dns.provider.name == "cloudflare")'
+  '[.apps.tls.automation.policies[] | select(.subjects? == ["*.apps.example.test"]) | .issuers[]] | length > 0 and all(.challenges.dns.provider.name == "cloudflare")'
 
 assert_jq "API token stays a runtime env placeholder, not baked into config" \
   '[.. | objects | select(.name? == "cloudflare")][0].api_token == "{env.CF_API_TOKEN}"'
